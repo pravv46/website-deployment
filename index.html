@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen Kamalanathan — Cloud Infrastructure &amp; DevOps Engineer</title>
+<style>
+  :root{
+    --bg: #10161d;
+    --panel: #171f28;
+    --panel-2: #1c2530;
+    --line: #2a3543;
+    --text: #e7ecef;
+    --text-dim: #8fa1b3;
+    --ok: #56e0c4;
+    --ok-dim: rgba(86,224,196,0.12);
+    --warn: #f0a84e;
+    --accent: #6ea8ff;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(110,168,255,0.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:"Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+
+  /* Top status bar */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:rgba(23,31,40,0.7);
+    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:50;
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1040px; margin:0 auto;
+    font-size:13px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600; letter-spacing:0.02em;}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px var(--ok-dim); flex-shrink:0;}
+  nav{display:flex; gap:22px;}
+  nav a{color:var(--text-dim); text-decoration:none; font-size:13px; transition:color .15s;}
+  nav a:hover{color:var(--ok);}
+  @media (max-width:640px){ nav{display:none;} }
+
+  /* Hero / status board */
+  .hero{padding:72px 0 40px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; color:var(--ok); background:var(--ok-dim);
+    border:1px solid rgba(86,224,196,0.3); padding:5px 12px; border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:6px; height:6px; border-radius:50%; background:var(--ok); animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(86,224,196,0.6);}
+    70%{box-shadow:0 0 0 8px rgba(86,224,196,0);}
+    100%{box-shadow:0 0 0 0 rgba(86,224,196,0);}
+  }
+  h1.name{font-size:clamp(34px,6vw,56px); margin:0 0 8px; font-weight:600;}
+  .role{font-size:clamp(16px,2.4vw,20px); color:var(--text-dim); margin:0 0 28px; font-family:"IBM Plex Mono", monospace;}
+  .role .accent{color:var(--accent);}
+  .lede{max-width:560px; color:var(--text-dim); font-size:15px; margin-bottom:34px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:8px; font-size:14px; font-weight:600;
+    text-decoration:none; border:1px solid var(--line); transition:border-color .15s, transform .15s;
+  }
+  .btn-primary{background:var(--ok); color:#05221c; border-color:var(--ok);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-ghost{color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* Uptime strip */
+  .uptime{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; margin-top:48px;
+  }
+  .uptime .cell{background:var(--panel); padding:18px 20px;}
+  .uptime .cell .num{font-family:"Space Grotesk",sans-serif; font-size:22px; font-weight:600; color:var(--ok);}
+  .uptime .cell .lbl{font-size:11.5px; color:var(--text-dim); margin-top:4px; text-transform:uppercase; letter-spacing:0.06em;}
+  @media (max-width:640px){ .uptime{grid-template-columns:repeat(2,1fr);} }
+
+  section{padding:60px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; border-bottom:1px solid var(--line); padding-bottom:14px;}
+  .section-head h2{font-size:22px; margin:0;}
+  .section-head .tag{font-size:12px; color:var(--text-dim);}
+
+  /* Services (skills) grid */
+  .services{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  @media (max-width:760px){ .services{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .services{grid-template-columns:1fr;} }
+  .svc{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px 18px; transition:border-color .15s, background .15s;
+  }
+  .svc:hover{border-color:rgba(86,224,196,0.4); background:var(--panel-2);}
+  .svc-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+  .svc-name{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:15px;}
+  .svc-status{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ok);}
+  .svc-status .dot{width:6px; height:6px; box-shadow:0 0 0 3px var(--ok-dim);}
+  .svc-desc{font-size:12.5px; color:var(--text-dim);}
+
+  /* Log feed (career timeline) */
+  .log{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .log-row{
+    display:grid; grid-template-columns:150px 90px 1fr;
+    gap:16px; padding:14px 20px; font-size:13px;
+    border-bottom:1px solid var(--line);
+  }
+  .log-row:last-child{border-bottom:none;}
+  .log-time{color:var(--text-dim); font-size:12px;}
+  .log-level{font-size:11px; font-weight:700; letter-spacing:0.03em;}
+  .log-level.info{color:var(--accent);}
+  .log-level.ok{color:var(--ok);}
+  .log-msg{color:var(--text);}
+  .log-msg .sub{color:var(--text-dim); display:block; font-size:12px; margin-top:2px;}
+  @media (max-width:600px){
+    .log-row{grid-template-columns:1fr; gap:4px;}
+  }
+
+  /* Projects */
+  .projects{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:700px){ .projects{grid-template-columns:1fr;} }
+  .proj{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; display:flex; flex-direction:column; gap:10px;
+  }
+  .proj-head{display:flex; justify-content:space-between; align-items:flex-start;}
+  .proj-head h3{margin:0; font-size:16px;}
+  .proj-status{font-size:10.5px; padding:3px 8px; border-radius:100px; background:rgba(240,168,78,0.12); color:var(--warn); border:1px solid rgba(240,168,78,0.3); white-space:nowrap;}
+  .proj p{margin:0; font-size:13px; color:var(--text-dim);}
+  .proj-stack{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .chip{font-size:11px; padding:3px 9px; border:1px solid var(--line); border-radius:100px; color:var(--text-dim);}
+
+  /* Contact */
+  .contact-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; text-align:center;
+  }
+  .contact-panel h2{margin:0 0 10px;}
+  .contact-panel p{color:var(--text-dim); font-size:14px; margin:0 0 24px;}
+  .contact-links{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line); padding:26px 0; text-align:center; font-size:12px; color:var(--text-dim);}
+
+  @media (prefers-reduced-motion: reduce){
+    .eyebrow .pulse{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="dot"></span> PRAVEEN.K // infra-status</div>
+    <nav>
+      <a href="#services">Skills</a>
+      <a href="#log">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> ALL SYSTEMS OPERATIONAL — open to work</div>
+    <h1 class="name">Praveen Kamalanathan</h1>
+    <p class="role">Cloud Infrastructure &amp; DevOps Engineer <span class="accent">·</span> Entry-Level <span class="accent">·</span> Krishnagiri, Tamil Nadu</p>
+    <p class="lede">I build and monitor the plumbing behind reliable software: CI/CD pipelines, containerized workloads, infrastructure as code, and dashboards that tell you the truth before your users have to. Fresher, but I ship like it's already production.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/pravv46" target="_blank" rel="noopener">View GitHub ↗</a>
+    </div>
+
+    <div class="uptime">
+      <div class="cell"><div class="num">8</div><div class="lbl">Core tools</div></div>
+      <div class="cell"><div class="num">B.E.</div><div class="lbl">ECE, GCE Bargur</div></div>
+      <div class="cell"><div class="num">100%</div><div class="lbl">Trained — Besant Tech</div></div>
+      <div class="cell"><div class="num">READY</div><div class="lbl">Deployment status</div></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-head">
+      <h2>Service health — core stack</h2>
+      <span class="tag">8/8 operational</span>
+    </div>
+    <div class="services">
+      <div class="svc"><div class="svc-top"><span class="svc-name">Microsoft Azure</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Provisioning &amp; managing cloud resources.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Jenkins</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">CI/CD pipeline design and automation.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Docker</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Containerizing and shipping applications.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Kubernetes</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Orchestrating containers at scale.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Terraform</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Infrastructure as code, repeatable environments.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Linux</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Administration, scripting, troubleshooting.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Prometheus</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Metrics collection and alerting.</div></div>
+      <div class="svc"><div class="svc-top"><span class="svc-name">Grafana</span><span class="svc-status"><span class="dot"></span>up</span></div><div class="svc-desc">Dashboards that make systems legible.</div></div>
+    </div>
+  </section>
+
+  <section id="log">
+    <div class="section-head">
+      <h2>Career log</h2>
+      <span class="tag">tail -f history.log</span>
+    </div>
+    <div class="log">
+      <div class="log-row">
+        <span class="log-time">2024–2025</span>
+        <span class="log-level ok">EDU</span>
+        <span class="log-msg">B.E. Electronics &amp; Communication Engineering
+          <span class="sub">Government College of Engineering, Bargur</span>
+        </span>
+      </div>
+      <div class="log-row">
+        <span class="log-time">Recent</span>
+        <span class="log-level info">TRAIN</span>
+        <span class="log-msg">Cloud &amp; DevOps training program
+          <span class="sub">Besant Technologies, Bangalore — Azure, Jenkins, Docker, Kubernetes, Terraform, Linux, Prometheus, Grafana</span>
+        </span>
+      </div>
+      <div class="log-row">
+        <span class="log-time">Now</span>
+        <span class="log-level ok">STATUS</span>
+        <span class="log-msg">Actively seeking an entry-level Cloud / DevOps role
+          <span class="sub">Open to opportunities across India, remote-friendly</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <h2>Projects</h2>
+      <span class="tag">deploys/</span>
+    </div>
+    <div class="projects">
+      <div class="proj">
+        <div class="proj-head"><h3>CI/CD Pipeline — Sample App</h3><span class="proj-status">EDIT ME</span></div>
+        <p>Describe a real pipeline you built here: e.g. Jenkins pipeline that builds, tests, containerizes, and deploys an app to a Kubernetes cluster.</p>
+        <div class="proj-stack"><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Kubernetes</span></div>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><h3>Infrastructure as Code — Azure</h3><span class="proj-status">EDIT ME</span></div>
+        <p>Describe a Terraform project here: e.g. reusable modules that provision Azure networking, VMs, or storage.</p>
+        <div class="proj-stack"><span class="chip">Terraform</span><span class="chip">Azure</span></div>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><h3>Monitoring Stack</h3><span class="proj-status">EDIT ME</span></div>
+        <p>Describe a monitoring setup here: e.g. Prometheus scraping metrics with Grafana dashboards and alerting rules.</p>
+        <div class="proj-stack"><span class="chip">Prometheus</span><span class="chip">Grafana</span></div>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><h3>Your next project</h3><span class="proj-status">EDIT ME</span></div>
+        <p>Swap in a real repo from your GitHub with a short description of the problem it solves and what you learned.</p>
+        <div class="proj-stack"><span class="chip">Linux</span><span class="chip">+ your tools</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-panel">
+      <h2>Let's talk infrastructure</h2>
+      <p>Open to entry-level Cloud Infrastructure &amp; DevOps roles. Reach out below.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://github.com/pravv46" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="mailto:youremail@example.com">Email — edit me</a>
+        <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">LinkedIn — add link</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Built with HTML, CSS &amp; a little JS — status: <span style="color:var(--ok)">operational</span>.
+</footer>
+
+<script>
+  // Subtle scroll-reveal for sections (respects reduced motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced && 'IntersectionObserver' in window){
+    const targets = document.querySelectorAll('section');
+    targets.forEach(el => { el.style.opacity = 0; el.style.transform = 'translateY(14px)'; el.style.transition = 'opacity .5s ease, transform .5s ease'; });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1});
+    targets.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "praveen-devops-assignment-site",
+  "version": "1.0.0",
+  "description": "Simple static website deployed to Azure App Service via Jenkins, triggered by GitHub Actions.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
