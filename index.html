@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praveen Kamalanathan — Assignment</title>
+<style>
+  :root{
+    --bg: #10161d;
+    --panel: #171f28;
+    --panel-2: #1c2530;
+    --line: #2a3543;
+    --text: #e7ecef;
+    --text-dim: #8fa1b3;
+    --ok: #56e0c4;
+    --ok-dim: rgba(86,224,196,0.12);
+    --warn: #f0a84e;
+    --accent: #6ea8ff;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(110,168,255,0.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:"Space Grotesk", "Segoe UI", system-ui, sans-serif; letter-spacing:-0.01em; }
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  .topbar{border-bottom:1px solid var(--line); padding:16px 0;}
+  .topbar-inner{display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600;}
+  .dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px var(--ok-dim); flex-shrink:0;}
+
+  .hero{padding:56px 0 30px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--ok);
+    background:var(--ok-dim); border:1px solid rgba(86,224,196,0.3); padding:5px 12px;
+    border-radius:100px; margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:6px; height:6px; border-radius:50%; background:var(--ok); animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(86,224,196,.6);}70%{box-shadow:0 0 0 8px rgba(86,224,196,0);}100%{box-shadow:0 0 0 0 rgba(86,224,196,0);}}
+  h1{font-size:clamp(28px,5vw,42px); margin:0 0 10px;}
+  h1.big-name{font-size:clamp(40px,9vw,72px); margin:0 0 14px; font-weight:700;}
+  .lede{color:var(--text-dim); font-size:14.5px; max-width:520px;}
+
+  section{padding:34px 0;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:12px;}
+  .section-head h2{font-size:18px; margin:0;}
+  .tag{font-size:12px; color:var(--text-dim);}
+
+  .panel-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  @media (max-width:640px){ .panel-grid{grid-template-columns:1fr;} }
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
+  .card-top{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;}
+  .card-name{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:15px;}
+  .card-status{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ok);}
+  .card-status .dot{width:6px; height:6px; box-shadow:0 0 0 3px var(--ok-dim);}
+  .card-role{font-size:12px; color:var(--text-dim);}
+
+  .note-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; position:relative;
+  }
+  .note-panel::before{
+    content:"note.txt"; position:absolute; top:-11px; left:20px; background:var(--bg);
+    padding:0 8px; font-size:11px; color:var(--text-dim);
+  }
+  .note-text{font-size:15.5px; color:var(--text); margin:0;}
+  .note-text .accent{color:var(--ok); font-weight:600;}
+
+  footer{border-top:1px solid var(--line); padding:24px 0; text-align:center; font-size:12px; color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner"><span class="dot"></span> PRAVEEN.K // assignment</div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><span class="pulse"></span> STATUS: READY</div>
+    <h1 class="big-name">Praveen Kamalanathan</h1>
+    <p class="lede">B.E. Electronics &amp; Communication Engineering, Government College of Engineering, Bargur.</p>
+    <p class="lede">Assignment status log — who reviews it, and the note I want to keep in mind.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Reviewers</h2><span class="tag">3 reviewers</span></div>
+    <div class="panel-grid">
+      <div class="card">
+        <div class="card-top"><span class="card-name">Subramani Sundaram</span><span class="card-status"><span class="dot"></span>online</span></div>
+        <div class="card-role">Interviewer</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Hemalatha Palani</span><span class="card-status"><span class="dot"></span>online</span></div>
+        <div class="card-role">Interviewer</div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Kiruba Devi</span><span class="card-status"><span class="dot"></span>online</span></div>
+        <div class="card-role">Interviewer</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Skills</h2><span class="tag">5 operational</span></div>
+    <div class="panel-grid">
+      <div class="card">
+        <div class="card-top"><span class="card-name">Azure</span><span class="card-status"><span class="dot"></span>up</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Jenkins</span><span class="card-status"><span class="dot"></span>up</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Docker</span><span class="card-status"><span class="dot"></span>up</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Linux</span><span class="card-status"><span class="dot"></span>up</span></div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-name">Kubernetes</span><span class="card-status"><span class="dot"></span>up</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Note to myself</h2><span class="tag">before walking in</span></div>
+    <div class="note-panel">
+      <p class="note-text">I <span class="accent">definitely work hard</span>, and whatever happens in there — I will definitely figure it out and solve it on my own. And whatever I don't know yet — <span class="accent">I will learn it quickly</span>.</p>
+    </div>
+  </section>
+</div>
+
+<footer>Good luck out there. — status: <span style="color:var(--ok)">ready</span>.</footer>
+
+</body>
+</html>
