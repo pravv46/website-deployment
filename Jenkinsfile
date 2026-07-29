@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     environment {
-        AZURE_WEBAPP_NAME = 'YOUR-AZURE-WEBAPP-NAME'      // e.g. praveen-devops-site
-        AZURE_RESOURCE_GROUP = 'YOUR-RESOURCE-GROUP-NAME'  // e.g. praveen-rg
-        AZURE_CREDENTIALS_ID = 'azure-service-principal'   // Jenkins credential ID
+        S3_BUCKET_NAME = 'prav-website-deploy'
+        CLOUDFRONT_DISTRIBUTION_ID = 'E1YYRW8SYZOSES'
+        AWS_CREDENTIALS_ID = 'aws-jenkins-user'
+        AWS_DEFAULT_REGION = 'eu-north-1'
     }
 
     stages {
@@ -15,57 +16,48 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Sync to S3') {
             steps {
-                sh 'npm install'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                sh 'zip -r app.zip . -x "*.git*"'
-            }
-        }
-
-        stage('Azure Login') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: "${AZURE_CREDENTIALS_ID}",
-                    usernameVariable: 'AZURE_CLIENT_ID',
-                    passwordVariable: 'AZURE_CLIENT_SECRET'
-                )]) {
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: "${AWS_CREDENTIALS_ID}"
+                ]]) {
                     sh '''
-                        az login --service-principal \
-                            -u "$AZURE_CLIENT_ID" \
-                            -p "$AZURE_CLIENT_SECRET" \
-                            --tenant "$AZURE_TENANT_ID"
+                        aws s3 sync . s3://$S3_BUCKET_NAME \
+                            --exclude ".git/*" \
+                            --exclude ".github/*" \
+                            --exclude "Jenkinsfile" \
+                            --exclude "server.js" \
+                            --exclude "package.json" \
+                            --exclude "README.md" \
+                            --delete
                     '''
                 }
             }
         }
 
-        stage('Deploy to Azure App Service') {
+        stage('Invalidate CloudFront Cache') {
             steps {
-                sh '''
-                    az webapp deploy \
-                        --resource-group "$AZURE_RESOURCE_GROUP" \
-                        --name "$AZURE_WEBAPP_NAME" \
-                        --src-path app.zip \
-                        --type zip
-                '''
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: "${AWS_CREDENTIALS_ID}"
+                ]]) {
+                    sh '''
+                        aws cloudfront create-invalidation \
+                            --distribution-id $CLOUDFRONT_DISTRIBUTION_ID \
+                            --paths "/*"
+                    '''
+                }
             }
         }
     }
 
     post {
         success {
-            echo 'Deployment to Azure App Service completed successfully.'
+            echo 'Deployment to AWS S3 / CloudFront completed successfully.'
         }
         failure {
             echo 'Build or deployment failed. Check the logs above.'
-        }
-        always {
-            sh 'az logout || true'
         }
     }
 }
